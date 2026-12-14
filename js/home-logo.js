@@ -4,7 +4,7 @@
    3. steam keeps rising off the clay pot while the logo holds
    4. the logo dissolves back into smoke and "Aroma first." forms, as before
    Scrolling or a key press skips straight to the page. */
-import { withFluid, motionOn, $, $$ } from './site.js';
+import { withFluid, motionOn, $, $$ } from './site.js?v=1214';
 
 const html = document.documentElement;
 const hero = $('.hero');
@@ -14,7 +14,10 @@ const markImg = mark && $('img', mark);
 
 // where the soup surface sits inside the logo picture (fractions of its box)
 const POT = { x: 0.165, y: 0.37, w: 0.17 };
-const LOGO_HOLD = 4.2;   // seconds the gold logo stands with steam rising
+const LOGO_HOLD = 0.45;  // seconds the gold logo stands with steam rising
+const PACE = 4;          // the logo act plays this many times faster than the engine default
+const LOGO_ACT = false;  // true brings back the smoke-logo opening before the words
+const TEXT_PACE = 3;     // and "Aroma first." forms this many times faster
 
 /* Steam off the pot: soft wisps that rise, sway, widen and fade.
    Drawn on a small canvas pinned just above the pot. */
@@ -136,7 +139,8 @@ if (hero && title && mark && markImg) {
       }, points, {
         onHold() { hero.classList.add('is-formed'); },
         onRelease() { hero.classList.add('is-released'); },
-        onDone() { hero.classList.remove('is-forming'); phase = 'done'; }
+        onDone() { hero.classList.remove('is-forming'); phase = 'done'; },
+        speed: TEXT_PACE
       });
       if (instant) f.skipIntro();
     };
@@ -153,7 +157,8 @@ if (hero && title && mark && markImg) {
           points.push((r.left + r.width * Math.random()) / innerWidth, 1 - (r.top + r.height * (0.2 + Math.random() * 0.6)) / innerHeight);
         }
       }, points, {
-        onHold() { mark.classList.add('is-in'); later(() => steam.start(), 500); },
+        speed: PACE,
+        onHold() { mark.classList.add('is-in'); later(() => steam.start(), 80); },
         onRelease() {
           f.darken();                        // keep the photo hidden while the logo stands
           later(() => {                      // the logo goes back into the smoke
@@ -161,7 +166,7 @@ if (hero && title && mark && markImg) {
             const r = box();
             f.veilBurst(r.left, r.top, r.width, r.height, 0.14);
             stopSteam();
-            later(() => clearFog(900, () => startText(false)), 500);
+            later(() => clearFog(150, () => startText(false)), 100);
           }, LOGO_HOLD * 1000);
         }
       });
@@ -178,8 +183,10 @@ if (hero && title && mark && markImg) {
     addEventListener('scroll', skip, { passive: true });
     addEventListener('keydown', skip);
 
+    // straight to the words: the logo already stands in the header
+    const go = () => { mark.classList.add('is-out', 'is-quick'); startText(false); };
     const fonts = document.fonts && document.fonts.load ? document.fonts.load(`${getComputedStyle(title).fontWeight} 100px Fraunces`) : Promise.resolve();
-    Promise.race([Promise.all([fonts, ready(markImg)]), new Promise((r) => setTimeout(r, 1800))]).then(startLogo, startLogo);
+    Promise.race([Promise.all([fonts, ready(markImg)]), new Promise((r) => setTimeout(r, 500))]).then(LOGO_ACT ? startLogo : go, LOGO_ACT ? startLogo : go);
   });
   // safety: whatever happens, the headline is never left invisible
   setTimeout(() => { if (!hero.classList.contains('is-formed')) { hero.classList.add('is-formed', 'is-released'); mark.classList.add('is-out'); } }, 20000);

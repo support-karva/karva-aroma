@@ -2,7 +2,7 @@
    Native horizontal scroll with snap (trackpad, touch, arrow keys).
    Each plate opens a detail sheet built from the dish's own article in the
    ledger, so every word is real text in the page. */
-import { $, $$, getFluid, motionOn, lockScroll, unlockScroll } from './site.js';
+import { $, $$, getFluid, motionOn, lockScroll, unlockScroll } from './site.js?v=1214';
 
 const track = $('.counter__track');
 const plates = $$('.plate');

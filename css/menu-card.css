@@ -165,7 +165,7 @@ html[data-motion="off"] .mc-peek, html[data-motion="off"] .mc-peek.is-on { trans
 .mc-dish__plate li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 9px; height: 1px; background: var(--ghee); }
 .mc-dish__al { margin-top: 20px; padding: 14px 16px; border-radius: 10px; background: rgba(241, 230, 210, .05); font-size: 13.5px; line-height: 1.5; color: var(--cream-2); }
 .mc-dish__al b { display: block; margin-bottom: 4px; font: 700 10px/1 var(--ui); letter-spacing: .22em; text-transform: uppercase; color: var(--cream); }
-.mc-dish__foot { position: sticky; bottom: 0; margin-top: auto; padding: 22px 0 26px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: linear-gradient(transparent, #0d0a07 26%); }
+.mc-dish__foot { position: sticky; bottom: 0; margin-top: auto; padding: 22px 0 26px; display: flex; align-items: center; justify-content: flex-end; gap: 16px; background: linear-gradient(transparent, #0d0a07 26%); }
 .mc-dish__foot .mc-btn { min-height: 48px; padding: 0 24px; }
 .mc-btn--gold { background: var(--ghee); border-color: var(--ghee); color: #170f04; }
 .mc-btn--gold:hover { background: #F2C266; border-color: #F2C266; }
@@ -224,3 +224,10 @@ html[data-motion="on"] .mc-dish__body.is-swap > * { animation: mc-swap .5s var(-
 
 /* phones: long one-word headings ("Sparkling", "Mocktails") must fit the card */
 @media (max-width: 480px) { .mc-h { font-size: clamp(44px, 14vw, 64px); } }
+
+/* a group label inside a section (Vegetarian, Seafood ...) and a dish's choices line */
+.mc-grp { margin-top: clamp(30px, 3.6vw, 44px); text-align: center; font: 600 11px/1 var(--ui); letter-spacing: .26em; text-transform: uppercase; color: var(--ghee); }
+.mc-list--grp { margin-top: 14px; }
+.mc-op { margin-top: 6px; font: 600 10.5px/1.4 var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--ghee); opacity: .85; }
+.mc-end p.mc-credit { letter-spacing: .08em; text-transform: none; font-size: 11px; }
+.mc-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

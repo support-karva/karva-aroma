@@ -1,6 +1,6 @@
 /* The menu card: sections rise in as they are reached, and the strip of
    section names under the header follows where you are on the page. */
-import { $, $$ } from './site.js';
+import { $, $$ } from './site.js?v=1214';
 
 const secs = $$('[data-sec]');
 const chips = $$('[data-chips] a');

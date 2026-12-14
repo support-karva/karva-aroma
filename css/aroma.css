@@ -580,6 +580,8 @@ html.js .ledger { display: none; }
 .dish__plate li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 8px; height: 1px; background: var(--ghee); }
 .dish__allergens { font-size: 14px; color: var(--cream-2); padding-top: 12px; border-top: 1px solid var(--line); }
 .dish__allergens b { font-weight: 600; color: var(--cream); margin-right: 8px; }
+.dish__credit { margin-top: 10px; font-size: 12px; color: var(--mute); }
+.dish__credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* the detail sheet */
 .sheet {
@@ -677,6 +679,14 @@ html[data-motion="on"] .sheet.is-steaming .sheet__ph .steam { animation: steam 2
 .foot a:hover { color: var(--ghee); text-decoration-color: currentColor; }
 .foot__base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; padding-top: 24px; border-top: 1px solid var(--line); }
 .foot__base p { font-size: 12.5px; color: var(--mute); }
+/* house notes (dress code), centred above the base line */
+.foot__note { grid-column: 1 / -1; display: grid; justify-items: center; text-align: center; gap: 6px; padding: 36px 0 8px; border-top: 1px solid var(--line); }
+.foot .foot__notes-h { font-family: var(--display); font-style: italic; font-weight: 340; font-size: clamp(32px, 4vw, 40px); line-height: 1; letter-spacing: -0.02em;
+  color: var(--ghee); font-variation-settings: "SOFT" 100, "WONK" 1; margin-bottom: 10px; }
+.foot .foot__note h2 { margin: 0 0 4px; color: var(--cream); }
+.foot .foot__note p:not(.foot__notes-h) { max-width: 62ch; font-size: 14.5px; line-height: 1.75; color: var(--cream-2); }
+.foot__note + .foot__base { border-top: 0; padding-top: 8px; }
+.foot .foot__rights { letter-spacing: .04em; }
 
 /* ==========================================================================
    Reservation panel (from the flagship, restyled as a warm smoked glass)

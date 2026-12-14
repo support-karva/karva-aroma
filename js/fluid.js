@@ -765,7 +765,7 @@ export function createFluid(canvas, options = {}) {
   }
   function runIntro(dt) {
     const it = intro;
-    it.t += dt;
+    it.t += dt * (it.speed || 1);
     const t = it.t;
     // 0–0.5 black · 0.5–2.3 the words gather · 2.3–3.5 they hold · then they let go
     if (t < 0.5) { textAmt = 0; curlBoost = 0.12; }

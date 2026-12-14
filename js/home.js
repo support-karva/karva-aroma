@@ -1,7 +1,7 @@
 /* Aroma — the opening. "Aroma first." is written into the smoke, holds,
    then lets go in curls and the dish appears beneath. The real <h1> is
    always in the page; it condenses in as the smoke words hold. */
-import { withFluid, motionOn, $, $$ } from './site.js';
+import { withFluid, motionOn, $, $$ } from './site.js?v=1214';
 
 const html = document.documentElement;
 const hero = $('.hero');

@@ -6,10 +6,10 @@
    Reused from the flagship site: prefs.js (Motion switch), status.js (live
    open/closed in America/Chicago) and the reservation panel below.
    ========================================================================== */
-import { motionOn, onMotion, initMotionToggles } from './prefs.js';
-import { initStatus, chicagoMinutes, chicagoToday, clock, SERVICES } from './status.js';
-import { createFluid } from './fluid.js';
-import { createSmooth } from './smooth.js';
+import { motionOn, onMotion, initMotionToggles } from './prefs.js?v=1214';
+import { initStatus, chicagoMinutes, chicagoToday, clock, SERVICES, OPENING, servicesOn } from './status.js?v=1214';
+import { createFluid } from './fluid.js?v=1214';
+import { createSmooth } from './smooth.js?v=1214';
 
 export { motionOn, onMotion };
 export const $ = (s, r = document) => r.querySelector(s);
@@ -19,6 +19,9 @@ const html = document.documentElement;
 const PHONE = '+12146180078';
 const PHONE_TXT = '(214) 618-0078';
 const EMAIL = 'support@karvatx.com';
+/* Google Sheet that keeps every Text / Email table request (a Google Apps Script web app).
+   Leave empty to switch the logging off. */
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxWuqd5TK9elbcsTmhLilE2-pLF1t28nse5gukMcXXgzoKNXUOesQs_lXxs2_TBBRAK/exec';
 
 initMotionToggles($$('[data-motion-toggle]'));
 
@@ -268,22 +271,25 @@ addEventListener('pageshow', (e) => {
 const ICON_X = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 let panel = null, release = null, opener = null;
 
-function slots() {
+function slots(iso) {
   const out = [];
-  for (const s of SERVICES) for (let t = s.open; t <= s.close - 30; t += 15) out.push(t);
+  for (const s of servicesOn(iso)) for (let t = s.open; t <= s.close - 30; t += 15) out.push(t);
   return out;
 }
 function addDays(iso, n) {
   const [y, m, d] = iso.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
 }
+const isClosedDay = (iso) => !servicesOn(iso).length;
 function prettyDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);
   return new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)));
 }
 
 function buildPanel() {
-  const today = chicagoToday().iso;
+  let today = chicagoToday().iso;
+  if (today < OPENING) today = OPENING;
+  while (isClosedDay(today)) today = addDays(today, 1);
   const el = document.createElement('div');
   el.className = 'panel';
   el.id = 'reserve';
@@ -293,7 +299,7 @@ function buildPanel() {
     <div class="panel__scrim" data-close></div>
     <div class="panel__box" role="dialog" aria-modal="true" aria-labelledby="rv-h">
       <div class="panel__top">
-        <p class="status" data-status><span class="status__dot" aria-hidden="true"></span><span data-status-text>11–3 · 5–11</span></p>
+        <p class="status" data-status><span class="status__dot" aria-hidden="true"></span><span data-status-text>11–3 · 5–10</span></p>
         <button type="button" class="panel__close" data-close aria-label="Close reservations">${ICON_X}</button>
       </div>
       <h2 class="panel__h" id="rv-h">A table, <em>warm.</em></h2>
@@ -304,6 +310,8 @@ function buildPanel() {
         <div class="f f--wide"><label for="rv-party">Party</label><select id="rv-party">${party}</select></div>
         <p class="panel__big" data-big hidden>Parties over eight, please call us first so we can set the room.</p>
         <div class="f f--wide"><label for="rv-name">Name</label><input id="rv-name" type="text" autocomplete="name" placeholder="Your name"></div>
+        <div class="f f--wide"><label for="rv-phone">Phone</label><input id="rv-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="So we can confirm your table"></div>
+        <div class="f f--wide"><label for="rv-email">Email <span>(optional)</span></label><input id="rv-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>
         <div class="f f--wide"><label for="rv-notes">Notes <span>(optional)</span></label><textarea id="rv-notes" rows="2" placeholder="High chair, a birthday, an allergy"></textarea></div>
       </form>
       <p class="panel__summary" data-summary aria-live="polite"></p>
@@ -314,20 +322,21 @@ function buildPanel() {
           <a class="btn btn--line" data-act="mail" href="mailto:${EMAIL}">Email the details</a>
         </div>
       </div>
-      <p class="panel__fine">Text and email open your own app with everything filled in. Nothing is sent until you press send. Lunch 11 am – 3 pm, dinner 5 – 11 pm, every day.</p>
+      <p class="panel__fine">Text and email open your own app with everything filled in. Nothing is sent until you press send, and we keep a copy of these details so our team can confirm your table. Lunch 11 am – 3 pm, dinner 5 – 10 pm, Tuesday to Sunday. Closed Mondays.</p>
     </div>`;
   document.body.appendChild(el);
 
-  const date = $('#rv-date', el), time = $('#rv-time', el), size = $('#rv-party', el), name = $('#rv-name', el), notes = $('#rv-notes', el);
+  const date = $('#rv-date', el), time = $('#rv-time', el), size = $('#rv-party', el), name = $('#rv-name', el), phone = $('#rv-phone', el), email = $('#rv-email', el), notes = $('#rv-notes', el);
   const big = $('[data-big]', el), alt = $('[data-alt]', el), sum = $('[data-summary]', el);
-  const sms = $('[data-act="sms"]', el), mail = $('[data-act="mail"]', el);
+  const sms = $('[data-act="sms"]', el), mail = $('[data-act="mail"]', el), call = $('[data-act="call"]', el);
 
   const fillTimes = () => {
     const keep = time.value;
     const isToday = date.value === chicagoToday().iso;
     const now = chicagoMinutes();
-    const list = slots().filter((t) => !isToday || t > now + 15);
+    const list = slots(date.value).filter((t) => !isToday || t > now + 15);
     time.innerHTML = '';
+    if (date.value && isClosedDay(date.value)) { time.innerHTML = `<option value="">${date.value < OPENING ? 'We open 18 December' : 'Closed Mondays'}</option>`; return; }
     if (!list.length) { time.innerHTML = '<option value="">No times left today</option>'; return; }
     let group = null;
     for (const t of list) {
@@ -349,16 +358,34 @@ function buildPanel() {
     const body = [
       `Hello Karva, I'd like a table for ${who} on ${when}.`,
       name.value.trim() ? `Name: ${name.value.trim()}` : '',
+      phone.value.trim() ? `Phone: ${phone.value.trim()}` : '',
+      email.value.trim() ? `Email: ${email.value.trim()}` : '',
       notes.value.trim() ? `Notes: ${notes.value.trim()}` : '',
       'Please call me to confirm.'
     ].filter(Boolean).join('\n');
     sms.href = `sms:${PHONE}?&body=${encodeURIComponent(body)}`;
     mail.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Table request: ${who}, ${when}`)}&body=${encodeURIComponent(body)}`;
   };
-  if (!slots().some((t) => t > chicagoMinutes() + 15)) date.value = addDays(today, 1);
+  if (date.value === chicagoToday().iso && !slots(date.value).some((t) => t > chicagoMinutes() + 15)) {
+    let d = addDays(date.value, 1); while (isClosedDay(d)) d = addDays(d, 1); date.value = d;
+  }
   fillTimes(); compose();
   date.addEventListener('change', () => { if (!date.value || date.value < date.min) date.value = date.min; fillTimes(); compose(); });
-  [time, size, name, notes].forEach((x) => x.addEventListener('input', compose));
+  [time, size, name, phone, email, notes].forEach((x) => x.addEventListener('input', compose));
+  // a Text or Email tap also saves the request to the restaurant's Google Sheet
+  const logRequest = (how) => {
+    if (!SHEET_URL || !date.value || !time.value) return;
+    const row = {
+      how, name: name.value.trim(), phone: phone.value.trim(), email: email.value.trim(), date: date.value, time: clock(+time.value),
+      party: size.value === '9' ? '9 or more' : size.value, notes: notes.value.trim(), page: location.pathname
+    };
+    try {
+      fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(row) }).catch(() => {});
+    } catch (err) { /* never block the visitor */ }
+  };
+  call.addEventListener('click', () => logRequest('Call'));
+  sms.addEventListener('click', () => logRequest('Text'));
+  mail.addEventListener('click', () => logRequest('Email'));
   size.addEventListener('change', compose);
   $('form', el).addEventListener('submit', (e) => e.preventDefault());
   el.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closePanel(); });
@@ -373,6 +400,8 @@ export function openPanel(from) {
   if (!panel.hidden) return;
   opener = from || document.activeElement;
   if (mnav && mnav.open) mnav.open = false;
+  const want = from && from.dataset && from.dataset.reserveDate;   // e.g. "Reserve opening day"
+  if (want) { const d = $('#rv-date', panel); if (want >= d.min) d.value = want; }
   panel._refresh();
   layerOpen(panel);
   lockScroll();
