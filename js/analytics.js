@@ -66,6 +66,7 @@
     else if (href.indexOf('mailto:') === 0) name = 'email_click';
     else if (href.indexOf('google.com/maps') > -1) name = 'directions_click';
     else if (href.indexOf('instagram.com') > -1) name = 'instagram_click';
+    else if (href.indexOf('facebook.com') > -1) name = 'facebook_click';
     else if (/(^|\/)order\.html/.test(href)) name = 'order_click';
     else if (/(^|\/)table\.html/.test(href)) name = 'reserve_click';
     if (name) gtag('event', name, { link_text: (a.textContent || '').trim().slice(0, 60), page: location.pathname });
