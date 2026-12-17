@@ -14,10 +14,10 @@ const markImg = mark && $('img', mark);
 
 // where the soup surface sits inside the logo picture (fractions of its box)
 const POT = { x: 0.165, y: 0.37, w: 0.17 };
-const LOGO_HOLD = 0.45;  // seconds the gold logo stands with steam rising
-const PACE = 4;          // the logo act plays this many times faster than the engine default
+const LOGO_HOLD = 0.8;   // seconds the gold logo stands with steam rising
+const PACE = 3;          // the logo act plays this many times faster than the engine default
 const LOGO_ACT = true;   // true brings back the smoke-logo opening before the words
-const TEXT_PACE = 3;     // and "Aroma first." forms this many times faster
+const TEXT_PACE = 2.3;     // and "Aroma first." forms this many times faster
 
 /* Steam off the pot: soft wisps that rise, sway, widen and fade.
    Drawn on a small canvas pinned just above the pot. */
@@ -158,7 +158,7 @@ if (hero && title && mark && markImg) {
         }
       }, points, {
         speed: PACE,
-        onHold() { mark.classList.add('is-in'); later(() => steam.start(), 80); },
+        onHold() { mark.classList.add('is-in'); later(() => steam.start(), 150); },
         onRelease() {
           f.darken();                        // keep the photo hidden while the logo stands
           later(() => {                      // the logo goes back into the smoke
@@ -166,7 +166,7 @@ if (hero && title && mark && markImg) {
             const r = box();
             f.veilBurst(r.left, r.top, r.width, r.height, 0.14);
             stopSteam();
-            later(() => clearFog(150, () => startText(false)), 100);
+            later(() => clearFog(300, () => startText(false)), 180);
           }, LOGO_HOLD * 1000);
         }
       });

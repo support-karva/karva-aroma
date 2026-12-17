@@ -30,9 +30,9 @@
 /* the logo written in smoke before "Aroma first." */
 .logo-intro { position: fixed; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; padding: 0 4vw; }
 .logo-intro img { width: min(78vw, 1080px); height: auto; opacity: 0; filter: blur(22px) brightness(1.6); transform: scale(1.06);
-  transition: opacity .45s cubic-bezier(.2,.7,.2,1), filter .55s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  transition: opacity .65s cubic-bezier(.2,.7,.2,1), filter .8s cubic-bezier(.2,.7,.2,1), transform 1.15s cubic-bezier(.2,.7,.2,1); }
 .logo-intro.is-in img { opacity: 1; filter: blur(0) brightness(1) drop-shadow(0 0 34px rgba(232, 176, 75, .28)); transform: scale(1); }
-.logo-intro.is-out img { opacity: 0; filter: blur(16px) brightness(1.4); transform: scale(1.03) translateY(-2%); transition-duration: .35s, .35s, .4s; }
+.logo-intro.is-out img { opacity: 0; filter: blur(16px) brightness(1.4); transform: scale(1.03) translateY(-2%); transition-duration: .5s, .5s, .6s; }
 .logo-intro.is-quick img { transition-duration: .3s; }
 .logo-intro__steam { position: fixed; pointer-events: none; opacity: 0; filter: blur(5px); transition: opacity 1.4s ease; mix-blend-mode: screen; }
 .logo-intro__steam.is-on { opacity: 1; }
