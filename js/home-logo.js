@@ -16,7 +16,7 @@ const markImg = mark && $('img', mark);
 const POT = { x: 0.165, y: 0.37, w: 0.17 };
 const LOGO_HOLD = 0.45;  // seconds the gold logo stands with steam rising
 const PACE = 4;          // the logo act plays this many times faster than the engine default
-const LOGO_ACT = false;  // true brings back the smoke-logo opening before the words
+const LOGO_ACT = true;   // true brings back the smoke-logo opening before the words
 const TEXT_PACE = 3;     // and "Aroma first." forms this many times faster
 
 /* Steam off the pot: soft wisps that rise, sway, widen and fade.

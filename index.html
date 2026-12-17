@@ -45,7 +45,7 @@ html.logo-intro-on.fx-pending .hero:not(.is-released) .hero__line { animation-de
 </style>
 <style>
 /* grand opening card (sample) */
-.open { position: relative; width: min(520px, 92vw); margin-top: 6px; padding: 18px 20px 18px; border-radius: 22px;
+.open { position: relative; width: min(520px, 100%); margin-top: 6px; padding: 18px 20px 18px; border-radius: 22px;
   background: linear-gradient(180deg, rgba(14, 10, 6, .82), rgba(5, 4, 3, .78)); border: 1px solid rgba(232, 176, 75, .42);
   box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(241, 230, 210, .08); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   display: grid; justify-items: center; gap: 12px; overflow: hidden; isolation: isolate; }
@@ -92,6 +92,10 @@ html.fx-pending .hero.is-released .open { opacity: 1; transform: none; transitio
 /* headline makes room for the opening card */
 .hero--opening { padding-top: calc(var(--nav) + 8px); padding-bottom: calc(var(--bar) + 28px); }
 .hero--opening .hero__copy { gap: clamp(12px, 2.2vh, 22px); padding-top: 8px; }
+/* on a phone the card fits the screen exactly, so the page never slides sideways */
+.hero--opening { grid-template-columns: minmax(0, 1fr); }
+.hero--opening .hero__copy { width: 100%; min-width: 0; }
+@media (max-width: 759px) { .hero--opening .hero__copy { padding-left: 0; padding-right: 0; } }
 .hero--opening .hero__title { font-size: clamp(60px, min(13vw, 17vh), 176px); }
 .hero--opening .hero__line { font-size: clamp(15px, 1.4vw, 18px); }
 .hero--opening .hero__foot { display: none; }

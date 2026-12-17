@@ -113,6 +113,8 @@ html[data-motion="off"] .mc-peek, html[data-motion="off"] .mc-peek.is-on { trans
 .mc-ic svg { width: 24px; height: 24px; display: block; }
 .mc-ic::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 9px); left: 50%; translate: -50% 4px; padding: 7px 10px; border-radius: 6px; background: var(--cream); color: #140F09; font: 600 10px/1 var(--ui); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s, translate .25s var(--ease); z-index: 5; }
 .mc-ic:hover::after { opacity: 1; translate: -50% 0; }
+/* phones have no hover: the hidden label would only stick out past the screen edge and let the page slide sideways */
+@media (hover: none) { .mc-ic::after { display: none; } }
 @media (max-width: 759px) { .mc-ic, .mc-ic svg { width: 21px; height: 21px; } .mc-tags { gap: 5px; } }
 
 .mc-legend { margin-top: clamp(64px, 8vw, 104px); padding: clamp(24px, 3vw, 36px) clamp(18px, 3vw, 40px); border: 1px solid var(--line-2); }
