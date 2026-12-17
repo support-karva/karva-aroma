@@ -712,8 +712,8 @@ html[data-motion="on"] .sheet.is-steaming .sheet__ph .steam { animation: steam 2
 .panel__h { font-size: clamp(40px, 6vw, 56px); font-weight: 330; letter-spacing: -0.045em; line-height: 1; }
 .panel__h em { color: var(--ghee); }
 .panel__lede { margin: 10px 0 20px; color: var(--cream-2); font-size: 15px; }
-.panel__form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.f { display: grid; gap: 6px; }
+.panel__form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.f { display: grid; gap: 6px; min-width: 0; }
 .f--wide { grid-column: 1 / -1; }
 .f label { font: 600 11px/1 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--cream-2); }
 .f label span { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--mute); }
@@ -723,6 +723,9 @@ html[data-motion="on"] .sheet.is-steaming .sheet__ph .steam { animation: steam 2
   transition: border-color .3s, box-shadow .3s;
 }
 .f textarea { resize: vertical; min-height: 64px; }
+/* iPhone Safari draws the date box wider than its column; keep it inside and left-aligned */
+.f input[type="date"] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; text-align: left; }
+.f input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
 .f input:focus, .f select:focus, .f textarea:focus { border-color: var(--ghee); box-shadow: 0 0 0 3px rgba(232, 176, 75, .2); outline: none; }
 .f ::placeholder { color: #8a7f6d; }
 .panel__big { grid-column: 1 / -1; padding: 12px 14px; border-radius: 14px; background: rgba(226, 98, 43, .14); color: var(--cream); font-size: 14px; }
