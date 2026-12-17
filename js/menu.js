@@ -134,6 +134,7 @@ if (dlg && dataEl && typeof dlg.showModal === 'function') {
     idx = order.indexOf(slug);
     field('no').textContent = `${d.section || 'Chaat'} · ${d.no}${d.price ? ` · ${d.price}` : ''}`;
     field('name').textContent = d.name;
+    dispatchEvent(new CustomEvent('karva:dish', { detail: { name: d.name, section: d.section || 'Chaat' } }));
     field('aka').textContent = d.aka;
     field('aka').hidden = !d.aka;
     field('inh').textContent = d.insideTitle || "What's in it";
