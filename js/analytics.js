@@ -1,6 +1,6 @@
 /* Google Analytics (GA4) for the Karva site.
    Counts visits, plus the clicks that matter to a restaurant:
-   calls, directions, order and reserve. Skipped on this computer (localhost)
+   calls, directions, order, reserve, and Text/Email booking requests. Skipped on this computer (localhost)
    so testing doesn't count as real visitors. */
 (function () {
   var ID = 'G-CSD251815N';
@@ -24,7 +24,12 @@
     if (!a) return;
     var href = a.getAttribute('href') || '';
     var name = null;
-    if (href.indexOf('tel:') === 0) name = 'call_click';
+    var act = a.getAttribute('data-act');
+    if (a.hasAttribute('data-reserve')) name = 'reserve_click';          // opens the booking form
+    else if (act === 'sms') name = 'reserve_text';                        // booking form: Text the details
+    else if (act === 'mail') name = 'reserve_email';                      // booking form: Email the details
+    else if (href.indexOf('tel:') === 0) name = 'call_click';
+    else if (href.indexOf('mailto:') === 0) name = 'email_click';
     else if (href.indexOf('google.com/maps') > -1) name = 'directions_click';
     else if (/(^|\/)order\.html/.test(href)) name = 'order_click';
     else if (/(^|\/)table\.html/.test(href)) name = 'reserve_click';
