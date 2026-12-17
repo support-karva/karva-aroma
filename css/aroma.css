@@ -687,6 +687,8 @@ html[data-motion="on"] .sheet.is-steaming .sheet__ph .steam { animation: steam 2
 .foot .foot__note p:not(.foot__notes-h) { max-width: 62ch; font-size: 14.5px; line-height: 1.75; color: var(--cream-2); }
 .foot__note + .foot__base { border-top: 0; padding-top: 8px; }
 .foot .foot__rights { letter-spacing: .04em; }
+.foot__social a { display: inline-flex; align-items: center; gap: 8px; }
+.foot__ig { flex: none; color: var(--ghee); }
 
 /* ==========================================================================
    Reservation panel (from the flagship, restyled as a warm smoked glass)
