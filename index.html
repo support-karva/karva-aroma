@@ -44,30 +44,11 @@ html.logo-intro-on.fx-pending .hero:not(.is-formed) .hero__title { animation-del
 html.logo-intro-on.fx-pending .hero:not(.is-released) .hero__line { animation-delay: 20.5s; }
 </style>
 <style>
-/* grand opening card (sample) */
-.open { position: relative; width: min(520px, 100%); margin-top: 6px; padding: 18px 20px 18px; border-radius: 22px;
-  background: linear-gradient(180deg, rgba(14, 10, 6, .82), rgba(5, 4, 3, .78)); border: 1px solid rgba(232, 176, 75, .42);
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(241, 230, 210, .08); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  display: grid; justify-items: center; gap: 12px; overflow: hidden; isolation: isolate; }
-.open::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; z-index: -1; pointer-events: none;
-  background: conic-gradient(from var(--a, 0deg), transparent 0 70%, rgba(232, 176, 75, .9) 82%, transparent 94%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; }
-@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-html[data-motion="on"] .open::before { opacity: 1; animation: open-orbit 6s linear infinite; }
-@keyframes open-orbit { to { --a: 360deg; } }
-.open__kick { display: inline-flex; align-items: center; gap: 10px; font: 600 11px/1 var(--ui); letter-spacing: .3em; text-transform: uppercase; color: var(--ghee); }
-.open__kick::before, .open__kick::after { content: ""; width: 26px; height: 1px; background: linear-gradient(90deg, transparent, var(--ghee)); }
-.open__kick::after { transform: scaleX(-1); }
-.open__date { font: 400 clamp(30px, 5.4vw, 44px)/1.05 var(--display); font-variation-settings: "SOFT" 100, "WONK" 1; color: var(--cream); letter-spacing: -.01em; }
-.open__date em { font-style: italic; color: var(--ghee); }
-.open__meta { font: 500 13px/1.5 var(--ui); color: var(--cream-2); }
-.open__clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; margin-top: 2px; }
-.open__clock div { display: grid; gap: 6px; padding: 12px 4px 10px; border-radius: 14px; background: rgba(241, 230, 210, .045); border: 1px solid var(--line); }
-.open__clock b { font: 500 clamp(24px, 4.6vw, 34px)/1 var(--display); color: var(--cream); font-variant-numeric: tabular-nums; }
-.open__clock small { font: 600 9.5px/1 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
-.open__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
-.open__acts .btn { min-height: 44px; }
-.open[data-state="open"] .open__clock { display: none; }
+/* New Year's Eve flyer: the whole poster, never cropped */
+.flyer { position: relative; display: block; width: min(440px, 100%); aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: #0d0a07;
+  border: 1px solid rgba(232, 176, 75, .45); box-shadow: 0 30px 80px -24px rgba(0, 0, 0, .9); transition: border-color .3s; }
+.flyer img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.flyer:hover, .flyer:focus-visible { border-color: var(--ghee); }
 /* the reserve buttons sit in their own small box under the card */
 .open-res { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 8px; margin-top: -4px; border-radius: 999px;
   background: rgba(9, 7, 5, .82); border: 1px solid rgba(232, 176, 75, .32); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -76,9 +57,9 @@ html[data-motion="on"] .open::before { opacity: 1; animation: open-orbit 6s line
 @media (max-width: 420px) { .open-res { border-radius: 22px; } }
 html.fx-pending .hero:not(.is-released) .open-res { opacity: 0; transform: translateY(12px); }
 html.fx-pending .hero.is-released .open-res { opacity: 1; transform: none; transition: opacity 1.4s var(--ease) .5s, transform 1.4s var(--ease) .5s; }
-html.fx-pending .hero:not(.is-released) .open { opacity: 0; transform: translateY(12px); }
-html.fx-pending .hero.is-released .open { opacity: 1; transform: none; transition: opacity 1.4s var(--ease) .35s, transform 1.4s var(--ease) .35s; }
-@media (max-width: 759px) { .hero__copy { gap: 20px; } .open { padding: 18px 14px 16px; } }
+html.fx-pending .hero:not(.is-released) .flyer { opacity: 0; transform: translateY(12px); }
+html.fx-pending .hero.is-released .flyer { opacity: 1; transform: none; transition: opacity 1.4s var(--ease) .35s, transform 1.4s var(--ease) .35s; }
+@media (max-width: 759px) { .hero__copy { gap: 20px; } }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Event","name":"New Year’s Eve Bash at Karva","startDate":"2026-12-31T20:00:00-06:00","endDate":"2027-01-01T00:30:00-06:00",
@@ -100,7 +81,15 @@ html.fx-pending .hero.is-released .open { opacity: 1; transform: none; transitio
 .hero--opening .hero__title { font-size: clamp(60px, min(13vw, 17vh), 176px); }
 .hero--opening .hero__line { font-size: clamp(15px, 1.4vw, 18px); }
 .hero--opening .hero__foot { display: none; }
-@media (max-height: 820px) { .hero--opening .open__clock div { padding: 8px 4px 7px; } .hero--opening .open { gap: 9px; padding: 16px 16px 14px; } }
+/* wide screens: words and buttons on the left, the whole flyer on the right */
+@media (min-width: 900px) {
+  .hero--flyer { padding-bottom: 88px; }
+  .hero--flyer .hero__copy { padding-bottom: 0; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto auto auto 1fr; column-gap: clamp(32px, 5vw, 88px); max-width: 1180px; }
+  .hero--flyer .hero__title { grid-area: 2 / 1; }
+  .hero--flyer .hero__line { grid-area: 3 / 1; }
+  .hero--flyer .open-res { grid-area: 4 / 1; margin-top: 4px; }
+  .hero--flyer .flyer { grid-area: 1 / 2 / -1 / 3; align-self: center; width: min(44vw, 560px, calc((100svh - var(--nav) - 112px) * .8)); }
+}
 
 /* the opening pop-up */
 .pop { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 18px; }
@@ -195,21 +184,16 @@ html[data-motion="off"] .pop__box, html[data-motion="off"] .pop__scrim, html[dat
 <div class="logo-intro" aria-hidden="true"><img alt="" decoding="async" fetchpriority="high"></div>
 <script>document.querySelector(".logo-intro img").src=document.documentElement.dataset.logo;</script>
 <main id="main">
-  <section class="hero hero--opening" aria-labelledby="hero-title" data-tone="0.92,0.68,0.3">
+  <section class="hero hero--opening hero--flyer" aria-labelledby="hero-title" data-tone="0.92,0.68,0.3">
     <figure class="veil" data-veil>
       <img src="assets/photo/spread-1920.jpg" srcset="assets/photo/spread-960.jpg 960w, assets/photo/spread-1920.jpg 1920w, assets/photo/spread-2560.jpg 2560w" sizes="100vw" width="1920" height="1080" alt="Paneer curry, naan and rice beside a Thai red curry, pad thai and jasmine rice on a dark table." fetchpriority="high" decoding="async">
     </figure>
     <div class="hero__copy" data-zone="0.5">
       <h1 class="hero__title legible" id="hero-title"><span class="ln">Aroma</span> <span class="ln">first.</span></h1>
       <p class="hero__line legible"><span style="white-space:nowrap">Slow-cooked Indian soul.</span> <span style="white-space:nowrap">Fast-fired Thai krua.</span></p>
-      <aside class="open" aria-labelledby="open-h" data-open>
-        <p class="open__kick" data-open-kick>New Year’s Eve Bash</p>
-        <p class="open__date" id="open-h">Thursday, <em>31 December</em></p>
-        <p class="open__meta">8 pm to 12:30 am · DJ and live music · $60 per person</p>
-        <div class="open__clock" role="timer" aria-label="Time until the New Year’s Eve Bash" data-open-clock>
-          <div><b data-d>--</b><small>Days</small></div><div><b data-h>--</b><small>Hours</small></div><div><b data-m>--</b><small>Min</small></div><div><b data-s>--</b><small>Sec</small></div>
-        </div>
-      </aside>
+      <a class="flyer" href="newyear.html" data-open aria-label="New Year’s Eve Bash: see the details and menu">
+        <img src="assets/nye/nye-poster-720.jpg" srcset="assets/nye/nye-poster-720.webp 720w, assets/nye/nye-poster-1440.webp 1440w" sizes="(min-width: 900px) 560px, (min-width: 480px) 440px, 92vw" width="1440" height="1800" alt="Karva New Year’s Eve Bash: DJ and live music, Thursday 31 December, 8 pm to 12:30 am. $60 per person, including beverages and a royal feast from the Indian and Thai kitchens. Limited booking, reserve at (214) 618-0078." decoding="async">
+      </a>
       <div class="open-res" data-open-res>
         <a class="btn btn--gold" href="newyear.html">See the menu</a>
         <a class="btn btn--line" href="tel:+12146180078">Call to book</a>
@@ -323,20 +307,11 @@ html[data-motion="off"] .pop__box, html[data-motion="off"] .pop__scrim, html[dat
 </nav>
 <script>
 (function () {
-  var box = document.querySelector('[data-open]'); if (!box) return;
-  var OPEN = Date.parse('2026-12-31T20:00:00-06:00'), HIDE = Date.parse('2027-01-01T01:00:00-06:00');
-  var q = function (k) { return box.querySelector('[data-' + k + ']'); };
-  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-  function tick() {
-    var now = Date.now(), t = OPEN - now;
-    if (now >= HIDE) { box.remove(); var r = document.querySelector('[data-open-res]'); if (r) r.remove(); return; }
-    if (t <= 0) { box.dataset.state = 'open'; q('open-kick').textContent = 'Happening tonight'; return; }
-    var s = Math.floor(t / 1000);
-    q('d').textContent = Math.floor(s / 86400); q('h').textContent = pad(Math.floor(s / 3600) % 24);
-    q('m').textContent = pad(Math.floor(s / 60) % 60); q('s').textContent = pad(s % 60);
-    setTimeout(tick, 1000 - (now % 1000));
-  }
-  tick();
+  /* the flyer comes down by itself once the party is over */
+  var HIDE = Date.parse('2027-01-01T01:00:00-06:00');
+  if (Date.now() < HIDE) return;
+  document.querySelectorAll('[data-open], [data-open-res]').forEach(function (el) { el.remove(); });
+  document.querySelector('.hero').classList.remove('hero--flyer');
 })();
 </script>
 <div class="pop" data-pop hidden>
