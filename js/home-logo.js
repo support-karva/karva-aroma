@@ -4,7 +4,7 @@
    3. steam keeps rising off the clay pot while the logo holds
    4. the logo dissolves back into smoke and "Aroma first." forms, as before
    Scrolling or a key press skips straight to the page. */
-import { withFluid, motionOn, $, $$ } from './site.js?v=1214';
+import { withFluid, motionOn, $, $$ } from './site.js?v=1215';
 
 const html = document.documentElement;
 const hero = $('.hero');

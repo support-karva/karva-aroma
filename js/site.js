@@ -6,10 +6,10 @@
    Reused from the flagship site: prefs.js (Motion switch), status.js (live
    open/closed in America/Chicago) and the reservation panel below.
    ========================================================================== */
-import { motionOn, onMotion, initMotionToggles } from './prefs.js?v=1214';
-import { initStatus, chicagoMinutes, chicagoToday, clock, SERVICES, OPENING, servicesOn } from './status.js?v=1214';
-import { createFluid } from './fluid.js?v=1214';
-import { createSmooth } from './smooth.js?v=1214';
+import { motionOn, onMotion, initMotionToggles } from './prefs.js?v=1215';
+import { initStatus, chicagoMinutes, chicagoToday, clock, SERVICES, OPENING, servicesOn } from './status.js?v=1215';
+import { createFluid } from './fluid.js?v=1215';
+import { createSmooth } from './smooth.js?v=1215';
 
 export { motionOn, onMotion };
 export const $ = (s, r = document) => r.querySelector(s);
@@ -286,6 +286,10 @@ function prettyDate(iso) {
   return new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)));
 }
 
+/* New Year's Eve Bash: the form says so when someone picks that evening */
+const BASH = { date: '2026-12-31', start: 20 * 60 };
+const bashAt = (iso, t) => (iso === BASH.date && t >= BASH.start);
+
 function buildPanel() {
   let today = chicagoToday().iso;
   if (today < OPENING) today = OPENING;
@@ -307,6 +311,7 @@ function buildPanel() {
       <form class="panel__form" novalidate>
         <div class="f"><label for="rv-date">Date</label><input id="rv-date" type="date" min="${today}" value="${today}" required></div>
         <div class="f"><label for="rv-time">Time</label><select id="rv-time" required></select></div>
+        <div class="panel__bash" data-bash aria-live="polite" hidden></div>
         <div class="f f--wide"><label for="rv-party">Party</label><select id="rv-party">${party}</select></div>
         <p class="panel__big" data-big hidden>Parties over eight, please call us first so we can set the room.</p>
         <div class="f f--wide"><label for="rv-name">Name</label><input id="rv-name" type="text" autocomplete="name" placeholder="Your name"></div>
@@ -327,7 +332,7 @@ function buildPanel() {
   document.body.appendChild(el);
 
   const date = $('#rv-date', el), time = $('#rv-time', el), size = $('#rv-party', el), name = $('#rv-name', el), phone = $('#rv-phone', el), email = $('#rv-email', el), notes = $('#rv-notes', el);
-  const big = $('[data-big]', el), alt = $('[data-alt]', el), sum = $('[data-summary]', el);
+  const bash = $('[data-bash]', el), big = $('[data-big]', el), alt = $('[data-alt]', el), sum = $('[data-summary]', el);
   const sms = $('[data-act="sms"]', el), mail = $('[data-act="mail"]', el), call = $('[data-act="call"]', el);
 
   const fillTimes = () => {
@@ -343,20 +348,34 @@ function buildPanel() {
       const svc = SERVICES.find((s) => t >= s.open && t < s.close);
       if (!group || group.label !== svc.name) { group = document.createElement('optgroup'); group.label = svc.name; time.appendChild(group); }
       const o = document.createElement('option');
-      o.value = String(t); o.textContent = clock(t);
+      o.value = String(t); o.textContent = clock(t) + (bashAt(date.value, t) ? ' · Bash' : '');
       group.appendChild(o);
     }
     time.value = keep && list.includes(+keep) ? keep : String(list.find((t) => t >= 19 * 60) || list[0]);
   };
+  let bashShown = '';
+  const showBash = () => {
+    const t = +time.value;
+    const state = date.value !== BASH.date || !time.value || t < 17 * 60 ? '' : t >= BASH.start ? 'on' : 'before';
+    if (state === bashShown) return;
+    bashShown = state;
+    bash.hidden = !state;
+    const more = '<a href="newyear.html" target="_blank" rel="noopener">See the Bash menu</a>';
+    bash.innerHTML = !state ? '' : state === 'on'
+      ? `<strong>This is New Year’s Eve Bash time</strong><span>DJ and live music, a drink and the set feast, 8 pm to 12:30 am. Adults $60, children 5 to 12 $30. Places are limited, so please call to book.</span>${more}`
+      : `<strong>New Year’s Eve Bash from 8 pm</strong><span>Want to join the party? Pick 8 pm or later. Adults $60, children 5 to 12 $30.</span>${more}`;
+  };
   const compose = () => {
+    showBash();
     const n = +size.value, over = n > 8;
     big.hidden = !over; alt.hidden = over;
     if (!date.value || !time.value) { sum.textContent = 'Choose a date with times left, or call us.'; return; }
     const who = over ? 'a party of 9 or more' : `${n} ${n === 1 ? 'guest' : 'guests'}`;
     const when = `${prettyDate(date.value)} at ${clock(+time.value)}`;
-    sum.textContent = `Table for ${who}, ${when}.`;
+    const isBash = bashAt(date.value, +time.value);
+    sum.textContent = isBash ? `New Year’s Eve Bash for ${who}, ${when}.` : `Table for ${who}, ${when}.`;
     const body = [
-      `Hello Karva, I'd like a table for ${who} on ${when}.`,
+      isBash ? `Hello Karva, I'd like to book the New Year's Eve Bash for ${who} on ${when}.` : `Hello Karva, I'd like a table for ${who} on ${when}.`,
       name.value.trim() ? `Name: ${name.value.trim()}` : '',
       phone.value.trim() ? `Phone: ${phone.value.trim()}` : '',
       email.value.trim() ? `Email: ${email.value.trim()}` : '',
@@ -364,7 +383,7 @@ function buildPanel() {
       'Please call me to confirm.'
     ].filter(Boolean).join('\n');
     sms.href = `sms:${PHONE}?&body=${encodeURIComponent(body)}`;
-    mail.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Table request: ${who}, ${when}`)}&body=${encodeURIComponent(body)}`;
+    mail.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`${isBash ? "New Year's Eve Bash" : 'Table'} request: ${who}, ${when}`)}&body=${encodeURIComponent(body)}`;
   };
   if (date.value === chicagoToday().iso && !slots(date.value).some((t) => t > chicagoMinutes() + 15)) {
     let d = addDays(date.value, 1); while (isClosedDay(d)) d = addDays(d, 1); date.value = d;
@@ -377,7 +396,7 @@ function buildPanel() {
     if (!SHEET_URL || !date.value || !time.value) return;
     const row = {
       how, name: name.value.trim(), phone: phone.value.trim(), email: email.value.trim(), date: date.value, time: clock(+time.value),
-      party: size.value === '9' ? '9 or more' : size.value, notes: notes.value.trim(), page: location.pathname
+      party: size.value === '9' ? '9 or more' : size.value, notes: [bashAt(date.value, +time.value) ? "New Year's Eve Bash" : '', notes.value.trim()].filter(Boolean).join(' · '), page: location.pathname
     };
     try {
       fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(row) }).catch(() => {});
