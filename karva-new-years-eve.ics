@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Karva//New Years Eve//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:karva-nye-2026@karvatx.com
+DTSTAMP:20261226T150000Z
+DTSTART:20270101T020000Z
+DTEND:20270101T063000Z
+SUMMARY:New Year's Eve Bash at Karva
+DESCRIPTION:DJ and live music\, drinks and a royal Indian-Thai feast. $60 per person\, children 5 to 12 $30. Book: (214) 618-0078. https://karvatx.com/newyear.html
+LOCATION:Karva\, 211 E Eldorado Pkwy #100\, Little Elm\, TX 75068
+URL:https://karvatx.com/newyear.html
+END:VEVENT
+END:VCALENDAR

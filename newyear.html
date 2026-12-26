@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="karva-motion-shim.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karva · New Year’s Eve Bash</title>
+<meta name="description" content="New Year’s Eve Bash at Karva, Little Elm: DJ and live music, drinks and a royal Indian-Thai feast. Thursday 31 December, 8 pm to 12:30 am. $60 per person.">
+<meta property="og:title" content="Karva · New Year’s Eve Bash">
+<meta property="og:image" content="https://karvatx.com/assets/nye/nye-poster-1440.jpg">
+<meta name="theme-color" content="#050403">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<script>
+/* Motion state before first paint: follow the OS unless the visitor chose. */
+(function (d) {
+  d.classList.add('js');
+  var o = null; try { o = localStorage.getItem('karva-motion'); } catch (e) {}
+  var r = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var on = o === 'on' || (o !== 'off' && !r);
+  d.setAttribute('data-motion', on ? 'on' : 'off');
+  if (on && window.WebGLRenderingContext && !/[?&]fx=off/.test(location.search)) d.classList.add('fx-pending');
+})(document.documentElement);
+</script>
+<link rel="stylesheet" href="css/aroma.css?v=16">
+<script type="module" src="js/site.js?v=1214"></script>
+<script src="js/analytics.js?v=5" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Event","name":"New Year’s Eve Bash at Karva","startDate":"2026-12-31T20:00:00-06:00","endDate":"2027-01-01T00:30:00-06:00",
+ "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
+ "description":"DJ and live music, a drink of your choice and a royal feast from Tandoor to Wok, from Karva’s Indian and Thai kitchens. Limited places, book by phone.",
+ "image":"https://karvatx.com/assets/nye/nye-poster-1440.jpg","url":"https://karvatx.com/newyear.html",
+ "offers":[{"@type":"Offer","name":"Adult","price":"60","priceCurrency":"USD","url":"https://karvatx.com/newyear.html","availability":"https://schema.org/LimitedAvailability"},{"@type":"Offer","name":"Child, 5 to 12","price":"30","priceCurrency":"USD","url":"https://karvatx.com/newyear.html","availability":"https://schema.org/LimitedAvailability"}],
+ "location":{"@type":"Restaurant","name":"Karva","telephone":"+1-214-618-0078","address":{"@type":"PostalAddress","streetAddress":"211 E Eldorado Pkwy #100","addressLocality":"Little Elm","addressRegion":"TX","postalCode":"75068","addressCountry":"US"}},
+ "organizer":{"@type":"Organization","name":"Karva","url":"https://karvatx.com"}}
+</script>
+<style>
+.nye { max-width: calc(var(--max) + 2 * var(--g)); margin: 0 auto; padding: 0 var(--g) 40px; display: grid; gap: 28px; }
+@media (min-width: 900px) { .nye { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: start; } }
+.nye__poster { margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid rgba(232, 176, 75, .35); box-shadow: 0 40px 100px -40px rgba(0, 0, 0, .9); background: #0d0a07; }
+.nye__poster img { display: block; width: 100%; height: auto; }
+.nye__facts { display: grid; gap: 18px; }
+.nye__when { font: 400 clamp(28px, 3.4vw, 42px)/1.08 var(--display); color: var(--cream); letter-spacing: -.02em; }
+.nye__when em { color: var(--ghee); }
+.nye__list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.nye__list li { display: flex; gap: 12px; align-items: baseline; color: var(--cream-2); font-size: 16px; line-height: 1.5; }
+.nye__list b { flex: none; min-width: 7.5em; font: 600 11px/1.9 var(--ui); letter-spacing: .22em; text-transform: uppercase; color: var(--ghee); }
+.nye__price { display: flex; flex-wrap: wrap; gap: 12px; }
+.nye__price div { flex: 1 1 140px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: rgba(241, 230, 210, .04); }
+.nye__price strong { display: block; font: 400 40px/1 var(--display); color: var(--ghee); }
+.nye__price span { display: block; margin-top: 6px; font-size: 13px; color: var(--cream-2); }
+.nye__acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.nye__acts .btn { min-height: 46px; }
+.nye__note { font-size: 13px; color: var(--mute); }
+.nmenu { max-width: calc(var(--max) + 2 * var(--g)); margin: 0 auto; padding: 24px var(--g) 96px; }
+.nmenu__head { text-align: center; display: grid; gap: 8px; margin-bottom: 28px; }
+.nmenu__head h2 { font-size: clamp(40px, 6vw, 72px); font-weight: 320; letter-spacing: -.04em; line-height: 1; }
+.nmenu__head h2 em { color: var(--ghee); }
+.nmenu__head p { color: var(--cream-2); }
+.nmenu__grid { display: grid; gap: 16px; }
+@media (min-width: 760px) { .nmenu__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .nmenu__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ncard { padding: 22px 22px 20px; border-radius: 20px; border: 1px solid var(--line); background: rgba(241, 230, 210, .035); }
+.ncard h3 { font: 400 30px/1.05 var(--display); color: var(--ghee); letter-spacing: -.02em; }
+.ncard h3 small { font: 500 12px/1 var(--ui); letter-spacing: .04em; color: var(--mute); margin-left: 6px; }
+.ncard h4 { margin-top: 14px; font: 600 10.5px/1 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
+.ncard ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; color: var(--cream); font-size: 16px; }
+.ncard--wide { grid-column: 1 / -1; }
+.ncard__cols { display: grid; gap: 4px 24px; }
+@media (min-width: 620px) { .ncard__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.nmenu__foot { margin-top: 22px; text-align: center; color: var(--cream-2); font-size: 14px; }
+.nmenu__foot a { color: var(--ghee); }
+</style>
+</head>
+<body data-atmos="table">
+<div class="haze" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" data-nav>
+  <div class="nav__in">
+    <a class="brand brand--logo" href="index.html"><img src="assets/brand/karva-logo-192.webp?v=2" width="502" height="192" alt="Karva, Indian-Thai cuisine. Home" decoding="async"></a>
+    <nav class="nav__links" aria-label="Pages"><a href="drinks.html">Bar</a><a href="chaat.html">Chaat</a><a href="menu.html" data-nav-menu="indian">Indian Kitchen</a><a href="menu.html#thai" data-nav-menu="thai">Thai Kitchen</a><a href="order.html">Order</a><div class="dd is-current"><a class="dd__top" href="table.html">Reserve</a><button class="dd__btn" type="button" aria-expanded="false" aria-label="More Reserve pages"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd__menu"><a href="table.html">Book a table</a><a href="parties.html">Parties</a><a href="events.html">Events</a><a href="newyear.html" aria-current="page">New Year’s Eve</a></div></div><a href="catering.html">Catering</a><a href="locations.html">Location</a></nav>
+    <div class="nav__acts">
+      <p class="status" data-status><span class="status__dot" aria-hidden="true"></span><span data-status-text>11–3 · 5–10</span></p>
+      <button class="motion" type="button" data-motion-toggle hidden aria-pressed="false"><span class="motion__track" aria-hidden="true"></span><span class="ml">Motion</span> <b data-motion-state>On</b></button>
+      <a class="btn btn--gold btn--sm" href="tel:+12146180078" data-reserve aria-haspopup="dialog">Reserve</a>
+      <details class="mnav">
+        <summary aria-label="Open pages menu"><span class="mnav__ic" aria-hidden="true"></span>Pages</summary>
+        <div class="mnav__sheet">
+          <nav aria-label="Pages"><a class="big" href="drinks.html"><small>01</small>Bar</a><a class="big" href="chaat.html"><small>02</small>Chaat</a><a class="big" href="menu.html"><small>03</small>Indian Kitchen</a><a class="big" href="menu.html#thai"><small>04</small>Thai Kitchen</a><p class="mnav__sub"><a href="specials.html">Specials</a></p><a class="big" href="order.html"><small>05</small>Order</a><a class="big" href="table.html"><small>06</small>Reserve</a><p class="mnav__sub"><a href="parties.html">Parties</a><a href="events.html">Events</a><a href="newyear.html" aria-current="page">New Year’s Eve</a></p><a class="big" href="catering.html"><small>07</small>Catering</a><a class="big" href="locations.html"><small>08</small>Location</a></nav>
+          <div class="mnav__foot">
+            <a class="btn btn--gold" href="tel:+12146180078" data-reserve aria-haspopup="dialog">Reserve</a>
+            <a class="btn btn--line" href="tel:+12146180078">Call (214) 618-0078</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <header class="phead phead--tight" data-zone="0.5"><span class="kicker">Reserve · New Year’s Eve</span><h1>New Year’s Eve <em>Bash.</em></h1><p>DJ and live music, drinks, and a royal feast from Tandoor to Wok, from our Indian and Thai kitchens.</p></header>
+  <div class="nye">
+    <figure class="nye__poster">
+      <picture><source type="image/webp" srcset="assets/nye/nye-poster-720.webp 720w, assets/nye/nye-poster-1440.webp 1440w" sizes="(min-width: 900px) 42vw, 92vw"><img src="assets/nye/nye-poster-1440.jpg" srcset="assets/nye/nye-poster-720.jpg 720w, assets/nye/nye-poster-1440.jpg 1440w" sizes="(min-width: 900px) 42vw, 92vw" width="1440" height="1800" alt="Karva New Year’s Eve Bash poster: DJ and live music, Thursday 31 December, 8 pm to 12:30 am, $60 per person including beverages and a royal feast from the Indian and Thai kitchens. Limited booking, reserve at (214) 618-0078." decoding="async"></picture>
+    </figure>
+    <section class="nye__facts" aria-labelledby="nye-when">
+      <p class="nye__when" id="nye-when">Thursday, <em>31 December</em><br>8 pm to 12:30 am</p>
+      <ul class="nye__list">
+        <li><b>Music</b><span>DJ and live music all night</span></li>
+        <li><b>Included</b><span>A drink of your choice and a lavish spread from Tandoor to Wok</span></li>
+        <li><b>Where</b><span>Karva, 211 E Eldorado Pkwy #100, Little Elm, TX 75068</span></li>
+      </ul>
+      <div class="nye__price">
+        <div><strong>$60</strong><span>Adults, per person</span></div>
+        <div><strong>$30</strong><span>Children 5 to 12</span></div>
+      </div>
+      <div class="nye__acts">
+        <a class="btn btn--gold" href="tel:+12146180078">Call to book (214) 618-0078</a>
+        <a class="btn btn--line" href="karva-new-years-eve.ics" download="karva-new-years-eve.ics" type="text/calendar">Add to calendar</a>
+      </div>
+      <p class="nye__note">Limited places. Bookings by phone only. Please tell us about any allergies when you book.</p>
+    </section>
+  </div>
+  <section class="nmenu" aria-labelledby="nmenu-h">
+    <div class="nmenu__head"><span class="kicker">The set menu</span><h2 id="nmenu-h">New Year’s Eve <em>menu.</em></h2><p>From Tandoor to Wok, a royal feast of India and Thailand.</p></div>
+    <div class="nmenu__grid">
+      <div class="ncard ncard--wide"><h3>Drinks <small>(choose one)</small></h3><div class="ncard__cols"><div><h4>Cocktails</h4><ul><li>Margarita</li><li>Old Fashioned</li></ul></div><div><h4>Mocktails</h4><ul><li>Virgin Mojito</li><li>Virgin Piña Colada</li></ul></div><div><h4>Beers</h4><ul><li>Taj Mahal</li><li>Singha</li><li>Budweiser</li></ul></div></div></div>
+      <div class="ncard"><h3>Small bites</h3><ul><li>Kabuli Chana</li><li>Edamame</li><li>Masala Peanut</li></ul></div>
+      <div class="ncard"><h3>Starters</h3><h4>Vegetarian</h4><ul><li>Veg Spring Roll</li><li>Gobi Manchurian</li><li>Paneer Ghee Roast</li></ul><h4>Non-vegetarian</h4><ul><li>Drums of Heaven</li><li>Chicken Teriyaki</li><li>Ambarsaria Machli</li></ul></div>
+      <div class="ncard"><h3>Curries</h3><h4>Vegetarian</h4><ul><li>Kadai Paneer</li><li>Thai Yellow Curry (Veg)</li><li>Double Tadka Dal</li></ul><h4>Non-vegetarian</h4><ul><li>Chicken Changezi</li><li>Thai Yellow Curry (Chicken)</li></ul></div>
+      <div class="ncard"><h3>Breads</h3><ul><li>Choice of Naan</li><li>Tandoori Roti</li></ul></div>
+      <div class="ncard"><h3>Rice</h3><h4>Vegetarian</h4><ul><li>Veg Biryani</li><li>Thai Fried Rice (Veg)</li><li>Steamed Rice</li></ul><h4>Non-vegetarian</h4><ul><li>Chicken Biryani</li><li>Thai Fried Rice (Chicken)</li></ul></div>
+      <div class="ncard"><h3>Desserts</h3><ul><li>Phirni</li><li>Thai Pandan Custard</li><li>Rasmalai Tres Leches</li></ul></div>
+    </div>
+    <p class="nmenu__foot">Thursday, 31 December, 8 pm to 12:30 am · Adults $60, children 5 to 12 $30 · Bookings only: <a href="tel:+12146180078">(214) 618-0078</a> · <a href="assets/nye/nye-menu-1440.jpg" target="_blank" rel="noopener">See the menu poster</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <div class="foot__in">
+    <div>
+      <p class="foot__brand">Karva</p>
+      <p>Indian slow-cooking, with a Thai kitchen beside it. Two kitchens, one table.</p>
+    </div>
+    <div>
+      <h2>Visit</h2>
+      <address>211 E Eldorado Pkwy #100<br>Little Elm, TX 75068</address>
+      <p><a href="tel:+12146180078">(214) 618-0078</a><br><a href="mailto:support@karvatx.com">support@karvatx.com</a></p>
+      <p class="foot__social"><a href="https://www.instagram.com/karva_cuisine/" target="_blank" rel="noopener" aria-label="Karva on Instagram (opens in a new tab)"><svg class="foot__ig" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>@karva_cuisine</span></a></p>
+        <p class="foot__social"><a href="https://www.facebook.com/61596532171146" target="_blank" rel="noopener" aria-label="Karva on Facebook (opens in a new tab)"><svg class="foot__ig" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"/></svg><span>Karva on Facebook</span></a></p>
+    </div>
+    <div>
+      <h2>Hours, Tuesday – Sunday</h2>
+      <p>Lunch 11 am – 3 pm<br>Dinner 5 – 10 pm<br>Closed 3 – 5 pm between services<br>Closed Mondays</p>
+    </div>
+    <div class="foot__note">
+      <p class="foot__notes-h">Notes</p>
+      <h2>Dress code</h2>
+      <p>We kindly ask guests to dress smart casual or business casual. Athletic and gym wear, hats, shorts, tank tops, sleeveless shirts, and open-toed shoes for men are not permitted in the dining room. Our team reserves the right to determine appropriate attire.</p>
+    </div>
+    <div class="foot__base">
+      <p class="foot__rights">&copy; <span data-year>2026</span> Karva. All rights reserved.</p>
+      <button class="motion" type="button" data-motion-toggle hidden aria-pressed="false"><span class="motion__track" aria-hidden="true"></span><span class="ml">Motion</span> <b data-motion-state>On</b></button>
+    </div>
+  </div>
+</footer>
+<nav class="bar" aria-label="Quick actions">
+  <p class="status" data-status><span class="status__dot" aria-hidden="true"></span><span data-status-text>11–3 · 5–10</span></p>
+  <a href="tel:+12146180078"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.2 2.8 4.4 3.3c-.9.3-1.5 1.2-1.3 2.1.9 5.4 5.1 9.6 10.5 10.5.9.2 1.8-.4 2.1-1.3l.5-1.8c.2-.6-.1-1.2-.7-1.5l-2.3-1c-.5-.2-1.1-.1-1.5.3l-.9 1c-1.7-.8-3.1-2.2-3.9-3.9l1-.9c.4-.4.5-1 .3-1.5l-1-2.3c-.3-.6-.9-.9-1.5-.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Call</a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=211+E+Eldorado+Pkwy+%23100%2C+Little+Elm%2C+TX+75068" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s5.5-5.2 5.5-9.6A5.5 5.5 0 0 0 4.5 8.4C4.5 12.8 10 18 10 18z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="8.4" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Directions</a>
+  <a href="menu.html"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="5.4" r="1.2" fill="currentColor"/><circle cx="14.4" cy="10" r="1.2" fill="currentColor"/><circle cx="10" cy="14.6" r="1.2" fill="currentColor"/><circle cx="5.6" cy="10" r="1.2" fill="currentColor"/></svg>Menu</a>
+  <a class="bar__cta" href="tel:+12146180078" data-reserve aria-haspopup="dialog">Reserve</a>
+</nav>
+</body>
+</html>

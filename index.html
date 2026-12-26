@@ -81,10 +81,11 @@ html.fx-pending .hero.is-released .open { opacity: 1; transform: none; transitio
 @media (max-width: 759px) { .hero__copy { gap: 20px; } .open { padding: 18px 14px 16px; } }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Event","name":"Karva Grand Opening","startDate":"2026-12-18T17:00:00-06:00","endDate":"2026-12-18T22:00:00-06:00",
+{"@context":"https://schema.org","@type":"Event","name":"New Year’s Eve Bash at Karva","startDate":"2026-12-31T20:00:00-06:00","endDate":"2027-01-01T00:30:00-06:00",
  "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
- "description":"Karva opens its doors: Indian slow-cooking with a Thai kitchen beside it, in Little Elm, Texas.",
- "image":"https://karvatx.com/assets/photo/spread-1920.jpg",
+ "description":"DJ and live music, a drink of your choice and a royal feast from Tandoor to Wok, from Karva’s Indian and Thai kitchens. Limited places, book by phone.",
+ "image":"https://karvatx.com/assets/nye/nye-poster-1440.jpg","url":"https://karvatx.com/newyear.html",
+ "offers":[{"@type":"Offer","name":"Adult","price":"60","priceCurrency":"USD","url":"https://karvatx.com/newyear.html","availability":"https://schema.org/LimitedAvailability"},{"@type":"Offer","name":"Child, 5 to 12","price":"30","priceCurrency":"USD","url":"https://karvatx.com/newyear.html","availability":"https://schema.org/LimitedAvailability"}],
  "location":{"@type":"Restaurant","name":"Karva","telephone":"+1-214-618-0078","address":{"@type":"PostalAddress","streetAddress":"211 E Eldorado Pkwy #100","addressLocality":"Little Elm","addressRegion":"TX","postalCode":"75068","addressCountry":"US"}},
  "organizer":{"@type":"Organization","name":"Karva","url":"https://karvatx.com"}}
 </script>
@@ -114,7 +115,6 @@ html.fx-pending .hero.is-released .open { opacity: 1; transform: none; transitio
 .pop__ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; transform: scale(1.06); transition: transform 6s var(--ease); }
 .pop.is-in .pop__ph img { transform: scale(1); }
 .pop__ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13, 10, 7, 0) 45%, #0d0a07 100%); }
-
 /* the ribbon across the photo, and the bow; it is cut a moment after the pop-up appears */
 .ribbon { position: absolute; left: 0; right: 0; top: 56%; height: 34px; z-index: 2; pointer-events: none; }
 .ribbon__half { position: absolute; top: 0; height: 100%; width: 50%; transition: transform 1.3s cubic-bezier(.5, 0, .2, 1), opacity 1.3s ease; }
@@ -154,6 +154,17 @@ html.fx-pending .hero.is-released .open { opacity: 1; transform: none; transitio
   background: rgba(5, 4, 3, .62); border: 1px solid var(--line-2); color: var(--cream); }
 html[data-motion="off"] .pop__box, html[data-motion="off"] .pop__scrim, html[data-motion="off"] .pop__ph img { transition: none; }
 @media (max-width: 520px) { .pop { padding: 12px; } .pop__body { padding: 4px 18px 20px; } .ribbon__bow { width: 108px; height: 92px; } }
+/* New Year's Eve pop-up: whole poster, centred; beside the details on wide screens */
+.pop__box--nye .pop__ph { aspect-ratio: 4 / 5; width: min(100%, calc((100svh - 350px) * .8)); margin: 0 auto; border-radius: 0; }
+.pop__box--nye .pop__ph img { object-fit: cover; object-position: 50% 50%; transform: none; }
+.pop__box--nye .pop__ph::after { content: none; }
+.pop__box--nye .pop__body { margin-top: 0; padding: 20px 20px 18px; align-content: center; }
+.pop__kids { font: 500 14px/1.5 var(--ui); color: var(--cream-2); }
+@media (min-width: 760px) {
+  .pop__box--nye { width: auto; max-width: 100%; display: grid; grid-template-columns: min(440px, 48vw, calc((100svh - 40px) * .8)) minmax(0, 380px); }
+  .pop__box--nye .pop__ph { width: 100%; }
+  .pop__box--nye .pop__body { padding: 56px 36px 36px; gap: 16px; border-left: 1px solid rgba(232, 176, 75, .22); }
+}
 </style>
 <script src="js/analytics.js?v=5" defer></script>
 </head>
@@ -163,7 +174,7 @@ html[data-motion="off"] .pop__box, html[data-motion="off"] .pop__scrim, html[dat
 <header class="nav" data-nav>
   <div class="nav__in">
     <a class="brand brand--logo" href="index.html"><img src="assets/brand/karva-logo-192.webp?v=2" width="502" height="192" alt="Karva, Indian-Thai cuisine. Home" decoding="async"></a>
-    <nav class="nav__links" aria-label="Pages"><a href="drinks.html">Bar</a><a href="chaat.html">Chaat</a><a href="menu.html" data-nav-menu="indian">Indian Kitchen</a><a href="menu.html#thai" data-nav-menu="thai">Thai Kitchen</a><a href="order.html">Order</a><div class="dd"><a class="dd__top" href="table.html">Reserve</a><button class="dd__btn" type="button" aria-expanded="false" aria-label="More Reserve pages"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd__menu"><a href="table.html">Book a table</a><a href="parties.html">Parties</a><a href="events.html">Events</a></div></div><a href="catering.html">Catering</a><a href="locations.html">Location</a></nav>
+    <nav class="nav__links" aria-label="Pages"><a href="drinks.html">Bar</a><a href="chaat.html">Chaat</a><a href="menu.html" data-nav-menu="indian">Indian Kitchen</a><a href="menu.html#thai" data-nav-menu="thai">Thai Kitchen</a><a href="order.html">Order</a><div class="dd"><a class="dd__top" href="table.html">Reserve</a><button class="dd__btn" type="button" aria-expanded="false" aria-label="More Reserve pages"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd__menu"><a href="table.html">Book a table</a><a href="parties.html">Parties</a><a href="events.html">Events</a><a href="newyear.html">New Year’s Eve</a></div></div><a href="catering.html">Catering</a><a href="locations.html">Location</a></nav>
     <div class="nav__acts">
       <p class="status" data-status><span class="status__dot" aria-hidden="true"></span><span data-status-text>11–3 · 5–10</span></p>
       <button class="motion" type="button" data-motion-toggle hidden aria-pressed="false"><span class="motion__track" aria-hidden="true"></span><span class="ml">Motion</span> <b data-motion-state>On</b></button>
@@ -171,7 +182,7 @@ html[data-motion="off"] .pop__box, html[data-motion="off"] .pop__scrim, html[dat
       <details class="mnav">
         <summary aria-label="Open pages menu"><span class="mnav__ic" aria-hidden="true"></span>Pages</summary>
         <div class="mnav__sheet">
-          <nav aria-label="Pages"><a class="big" href="drinks.html"><small>01</small>Bar</a><a class="big" href="chaat.html"><small>02</small>Chaat</a><a class="big" href="menu.html"><small>03</small>Indian Kitchen</a><a class="big" href="menu.html#thai"><small>04</small>Thai Kitchen</a><p class="mnav__sub"><a href="specials.html">Specials</a></p><a class="big" href="order.html"><small>05</small>Order</a><a class="big" href="table.html"><small>06</small>Reserve</a><p class="mnav__sub"><a href="parties.html">Parties</a><a href="events.html">Events</a></p><a class="big" href="catering.html"><small>07</small>Catering</a><a class="big" href="locations.html"><small>08</small>Location</a></nav>
+          <nav aria-label="Pages"><a class="big" href="drinks.html"><small>01</small>Bar</a><a class="big" href="chaat.html"><small>02</small>Chaat</a><a class="big" href="menu.html"><small>03</small>Indian Kitchen</a><a class="big" href="menu.html#thai"><small>04</small>Thai Kitchen</a><p class="mnav__sub"><a href="specials.html">Specials</a></p><a class="big" href="order.html"><small>05</small>Order</a><a class="big" href="table.html"><small>06</small>Reserve</a><p class="mnav__sub"><a href="parties.html">Parties</a><a href="events.html">Events</a><a href="newyear.html">New Year’s Eve</a></p><a class="big" href="catering.html"><small>07</small>Catering</a><a class="big" href="locations.html"><small>08</small>Location</a></nav>
           <div class="mnav__foot">
             <a class="btn btn--gold" href="tel:+12146180078" data-reserve aria-haspopup="dialog">Reserve</a>
             <a class="btn btn--line" href="tel:+12146180078">Call (214) 618-0078</a>
@@ -192,16 +203,16 @@ html[data-motion="off"] .pop__box, html[data-motion="off"] .pop__scrim, html[dat
       <h1 class="hero__title legible" id="hero-title"><span class="ln">Aroma</span> <span class="ln">first.</span></h1>
       <p class="hero__line legible"><span style="white-space:nowrap">Slow-cooked Indian soul.</span> <span style="white-space:nowrap">Fast-fired Thai krua.</span></p>
       <aside class="open" aria-labelledby="open-h" data-open>
-        <p class="open__kick" data-open-kick>Grand opening</p>
-        <p class="open__date" id="open-h">Friday, <em>18 December</em></p>
-        <p class="open__meta">Doors open 5 pm · 211 E Eldorado Pkwy, Little Elm</p>
-        <div class="open__clock" role="timer" aria-label="Time until we open" data-open-clock>
+        <p class="open__kick" data-open-kick>New Year’s Eve Bash</p>
+        <p class="open__date" id="open-h">Thursday, <em>31 December</em></p>
+        <p class="open__meta">8 pm to 12:30 am · DJ and live music · $60 per person</p>
+        <div class="open__clock" role="timer" aria-label="Time until the New Year’s Eve Bash" data-open-clock>
           <div><b data-d>--</b><small>Days</small></div><div><b data-h>--</b><small>Hours</small></div><div><b data-m>--</b><small>Min</small></div><div><b data-s>--</b><small>Sec</small></div>
         </div>
       </aside>
       <div class="open-res" data-open-res>
-        <a class="btn btn--gold" href="tel:+12146180078" data-reserve data-reserve-date="2026-12-18" aria-haspopup="dialog">Reserve opening day</a>
-        <a class="btn btn--line" href="karva-grand-opening.ics" download="karva-grand-opening.ics" type="text/calendar">Add to calendar</a>
+        <a class="btn btn--gold" href="newyear.html">See the menu</a>
+        <a class="btn btn--line" href="tel:+12146180078">Call to book</a>
       </div>
     </div>
     <div class="hero__foot">
@@ -313,13 +324,13 @@ html[data-motion="off"] .pop__box, html[data-motion="off"] .pop__scrim, html[dat
 <script>
 (function () {
   var box = document.querySelector('[data-open]'); if (!box) return;
-  var OPEN = Date.parse('2026-12-18T17:00:00-06:00'), HIDE = Date.parse('2027-01-18T00:00:00-06:00');
+  var OPEN = Date.parse('2026-12-31T20:00:00-06:00'), HIDE = Date.parse('2027-01-01T01:00:00-06:00');
   var q = function (k) { return box.querySelector('[data-' + k + ']'); };
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   function tick() {
     var now = Date.now(), t = OPEN - now;
     if (now >= HIDE) { box.remove(); var r = document.querySelector('[data-open-res]'); if (r) r.remove(); return; }
-    if (t <= 0) { box.dataset.state = 'open'; q('open-kick').textContent = 'Now open'; var rb = document.querySelector('[data-open-res] .btn--gold'); if (rb) { rb.textContent = 'Reserve a table'; rb.removeAttribute('data-reserve-date'); } return; }
+    if (t <= 0) { box.dataset.state = 'open'; q('open-kick').textContent = 'Happening tonight'; return; }
     var s = Math.floor(t / 1000);
     q('d').textContent = Math.floor(s / 86400); q('h').textContent = pad(Math.floor(s / 3600) % 24);
     q('m').textContent = pad(Math.floor(s / 60) % 60); q('s').textContent = pad(s % 60);
@@ -330,31 +341,20 @@ html[data-motion="off"] .pop__box, html[data-motion="off"] .pop__scrim, html[dat
 </script>
 <div class="pop" data-pop hidden>
   <div class="pop__scrim" data-pop-close></div>
-  <div class="pop__box" role="dialog" aria-modal="true" aria-labelledby="pop-h">
+  <div class="pop__box pop__box--nye" role="dialog" aria-modal="true" aria-labelledby="pop-h">
     <button class="pop__x" type="button" data-pop-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-    <figure class="pop__ph">
-      <img src="assets/photo/room/night.jpg" width="960" height="1280" alt="Karva's dining room in the evening: leather banquettes, gold table lamps and lantern pendants, the bar glowing behind." decoding="async">
-      <div class="ribbon" aria-hidden="true">
-        <span class="ribbon__half ribbon__half--l"></span><span class="ribbon__half ribbon__half--r"></span>
-        <svg class="ribbon__bow" viewBox="0 0 132 112">
-          <defs><linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8414a"/><stop offset=".55" stop-color="#b5161f"/><stop offset="1" stop-color="#6c0a12"/></linearGradient></defs>
-          <path d="M60 56 C40 20 6 18 8 40 C10 60 38 62 60 56Z" fill="url(#rb)"/>
-          <path d="M72 56 C92 20 126 18 124 40 C122 60 94 62 72 56Z" fill="url(#rb)"/>
-          <path d="M58 60 L34 108 L46 102 L52 112 L64 62Z" fill="#9c121b"/>
-          <path d="M74 60 L98 108 L86 102 L80 112 L68 62Z" fill="#9c121b"/>
-        </svg>
-        <span class="ribbon__seal"><span>Grand<b>18</b>Dec</span></span>
-      </div>
-      <svg class="pop__scissors" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <figure class="pop__ph pop__ph--poster">
+      <img src="assets/nye/nye-poster-720.jpg" srcset="assets/nye/nye-poster-720.jpg 720w, assets/nye/nye-poster-1440.jpg 1440w" sizes="(max-width: 560px) 92vw, 520px" width="1440" height="1800" alt="Karva New Year’s Eve Bash poster: DJ and live music, Thursday 31 December, 8 pm to 12:30 am, $60 per person." decoding="async">
     </figure>
     <div class="pop__body">
-      <p class="pop__kick">Grand opening</p>
-      <h2 class="pop__h" id="pop-h">Karva opens <em>its doors.</em></h2>
-      <p class="pop__date">Friday, 18 December 2026 · 5 to 10 pm</p>
-      <p class="pop__meta">211 E Eldorado Pkwy #100, Little Elm · Indian and Thai kitchens under one roof</p>
+      <p class="pop__kick">Limited places</p>
+      <h2 class="pop__h" id="pop-h">New Year’s Eve <em>Bash.</em></h2>
+      <p class="pop__date">Thursday, 31 December · 8 pm to 12:30 am</p>
+      <p class="pop__kids">Adults $60 · Children 5 to 12 $30</p>
+      <p class="pop__meta">DJ and live music, a drink of your choice and a royal Indian-Thai feast.</p>
       <div class="pop__acts">
-        <a class="btn btn--gold" href="tel:+12146180078" data-reserve data-reserve-date="2026-12-18" aria-haspopup="dialog">Reserve opening day</a>
-        <a class="btn btn--line" href="karva-grand-opening.ics" download="karva-grand-opening.ics" type="text/calendar">Add to calendar</a>
+        <a class="btn btn--gold" href="tel:+12146180078">Call to book</a>
+        <a class="btn btn--line" href="newyear.html">See the menu</a>
       </div>
       <button class="pop__later" type="button" data-pop-close>Maybe later</button>
     </div>
@@ -364,7 +364,7 @@ html[data-motion="off"] .pop__box, html[data-motion="off"] .pop__scrim, html[dat
 (function () {
   var pop = document.querySelector('[data-pop]'), hero = document.querySelector('.hero');
   if (!pop || !hero) return;
-  var KEY = 'karva-opening-pop', HIDE = Date.parse('2026-12-19T00:00:00-06:00');
+  var KEY = 'karva-nye-pop', HIDE = Date.parse('2027-01-01T00:00:00-06:00');
   var force = /[?&]pop=1/.test(location.search);
   var seen = false; try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
   if (!force && (seen || Date.now() >= HIDE)) return;
@@ -384,10 +384,6 @@ html[data-motion="off"] .pop__box, html[data-motion="off"] .pop__scrim, html[dat
     requestAnimationFrame(function () { requestAnimationFrame(function () { pop.classList.add('is-in'); }); });
     pop.querySelector('.pop__x').focus({ preventScroll: true });
     document.addEventListener('keydown', onKey);
-    if (motion) {
-      setTimeout(function () { pop.classList.add('is-snipping'); }, 1300);
-      setTimeout(function () { pop.classList.add('is-cut'); }, 1950);
-    }
   }
   pop.querySelectorAll('[data-pop-close]').forEach(function (b) { b.addEventListener('click', close); });
   pop.querySelectorAll('[data-reserve]').forEach(function (b) {
